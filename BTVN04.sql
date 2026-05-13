@@ -57,6 +57,42 @@ END $$
 
 DELIMITER ;
 
+CALL GetPatientDebt(
+    1,
+    NULL,
+    @total_due,
+    @message
+);
+
+SELECT @total_due, @message;
+
+CALL GetPatientDebt(
+    NULL,
+    '0901111222',
+    @total_due,
+    @message
+);
+
+SELECT @total_due, @message;
+
+CALL GetPatientDebt(
+    NULL,
+    NULL,
+    @total_due,
+    @message
+);
+
+SELECT @total_due, @message;
+
+CALL GetPatientDebt(
+    999,
+    NULL,
+    @total_due,
+    @message
+);
+
+SELECT @total_due, @message;
+
 -- BƯỚC 1:
 -- Nhận dữ liệu đầu vào gồm:
 -- + Mã bệnh nhân
